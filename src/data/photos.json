@@ -1,0 +1,202 @@
+{
+  "kitchens": [
+    {
+      "src": "/images/kitchens/kitchens-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Kitchen finish project, photo 1"
+    },
+    {
+      "src": "/images/kitchens/kitchens-02.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Kitchen finish project, photo 2"
+    },
+    {
+      "src": "/images/kitchens/kitchens-03.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Kitchen finish project, photo 3"
+    },
+    {
+      "src": "/images/kitchens/kitchens-04.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Kitchen finish project, photo 4"
+    },
+    {
+      "src": "/images/kitchens/kitchens-05.webp",
+      "width": 992,
+      "height": 744,
+      "alt": "Kitchen finish project, photo 5"
+    },
+    {
+      "src": "/images/kitchens/kitchens-06.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Kitchen finish project, photo 6"
+    },
+    {
+      "src": "/images/kitchens/kitchens-07.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Kitchen finish project, photo 7"
+    },
+    {
+      "src": "/images/kitchens/kitchens-08.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Kitchen finish project, photo 8"
+    }
+  ],
+  "fences": [
+    {
+      "src": "/images/fences/fences-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 1"
+    },
+    {
+      "src": "/images/fences/fences-02.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 2"
+    },
+    {
+      "src": "/images/fences/fences-03.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 3"
+    },
+    {
+      "src": "/images/fences/fences-04.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 4"
+    },
+    {
+      "src": "/images/fences/fences-05.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 5"
+    },
+    {
+      "src": "/images/fences/fences-06.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 6"
+    },
+    {
+      "src": "/images/fences/fences-07.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 7"
+    },
+    {
+      "src": "/images/fences/fences-08.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 8"
+    },
+    {
+      "src": "/images/fences/fences-09.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 9"
+    },
+    {
+      "src": "/images/fences/fences-10.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 10"
+    },
+    {
+      "src": "/images/fences/fences-11.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 11"
+    },
+    {
+      "src": "/images/fences/fences-12.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Outdoor wood finish project, photo 12"
+    }
+  ],
+  "furniture": [
+    {
+      "src": "/images/furniture/furniture-01.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Furniture finish project, photo 1"
+    },
+    {
+      "src": "/images/furniture/furniture-02.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Furniture finish project, photo 2"
+    },
+    {
+      "src": "/images/furniture/furniture-03.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Furniture finish project, photo 3"
+    },
+    {
+      "src": "/images/furniture/furniture-04.webp",
+      "width": 868,
+      "height": 1599,
+      "alt": "Furniture finish project, photo 4"
+    },
+    {
+      "src": "/images/furniture/furniture-05.webp",
+      "width": 960,
+      "height": 1599,
+      "alt": "Furniture finish project, photo 5"
+    },
+    {
+      "src": "/images/furniture/furniture-06.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Furniture finish project, photo 6"
+    }
+  ],
+  "other": [
+    {
+      "src": "/images/other/other-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Finish project, photo 1"
+    },
+    {
+      "src": "/images/other/other-02.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Finish project, photo 2"
+    },
+    {
+      "src": "/images/other/other-03.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Finish project, photo 3"
+    },
+    {
+      "src": "/images/other/other-04.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Finish project, photo 4"
+    },
+    {
+      "src": "/images/other/other-05.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Finish project, photo 5"
+    },
+    {
+      "src": "/images/other/other-06.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Finish project, photo 6"
+    }
+  ]
+}

@@ -1,3 +1,88 @@
+import Image from "next/image";
+import Link from "next/link";
+import photos from "@/data/photos.json";
+import { site } from "@/data/site";
+
+const services = [
+  { title: "Kitchen Finishes", href: "/kitchens", photo: photos.kitchens[0] },
+  { title: "Fences", href: "/fences", photo: photos.fences[0] },
+  { title: "Furniture", href: "/furniture", photo: photos.furniture[0] },
+];
+
 export default function HomePage() {
-  return <div className="p-10">Home page placeholder</div>;
+  const hero = photos.kitchens[0];
+
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-navy-deep text-white">
+        <Image
+          src={hero.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover opacity-40"
+        />
+        <div className="mx-auto max-w-6xl px-6 py-24 md:py-36">
+          <h1 className="max-w-3xl font-display text-4xl leading-tight md:text-6xl">
+            {site.tagline}
+          </h1>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href={site.phoneHref}
+              className="bg-white px-6 py-3 font-medium text-navy hover:bg-mist"
+            >
+              Call {site.phone}
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="border border-white px-6 py-3 font-medium hover:bg-white/10"
+            >
+              Email us
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="font-display text-3xl md:text-4xl">What we do</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {services.map((s) => (
+            <Link
+              key={s.href}
+              href={s.href}
+              className="group block overflow-hidden bg-mist"
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <Image
+                  src={s.photo.src}
+                  alt={s.photo.alt}
+                  width={s.photo.width}
+                  height={s.photo.height}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="h-full w-full object-cover transition group-hover:scale-105"
+                />
+              </div>
+              <span className="block p-5 font-display text-xl">{s.title}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-mist">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="font-display text-3xl md:text-4xl">Meet the owner</h2>
+          <p className="mt-4 max-w-2xl text-lg">
+            {site.owner} is the owner of {site.name}.
+          </p>
+          <Link
+            href="/about"
+            className="mt-6 inline-block bg-navy px-6 py-3 text-white hover:bg-navy-deep"
+          >
+            About us
+          </Link>
+        </div>
+      </section>
+    </>
+  );
 }

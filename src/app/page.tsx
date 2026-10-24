@@ -1,28 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroSlider from "@/components/HeroSlider";
 import photos from "@/data/photos.json";
 import { site } from "@/data/site";
 
 const services = [
   { title: "Kitchen Finishes", href: "/kitchens", photo: photos.kitchens[0] },
-  { title: "Fences", href: "/fences", photo: photos.fences[0] },
+  { title: "Outdoors", href: "/outdoors", photo: photos.fences[0] },
   { title: "Furniture", href: "/furniture", photo: photos.furniture[0] },
 ];
 
-export default function HomePage() {
-  const hero = photos.kitchens[0];
+// One photo from each category, shown behind the hero text
+const heroSlides = [photos.kitchens[0], photos.fences[3], photos.furniture[5]];
 
+export default function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep text-white">
-        <Image
-          src={hero.src}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover opacity-40"
-        />
+        <HeroSlider photos={heroSlides} />
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-36">
           <h1 className="max-w-3xl font-display text-4xl leading-tight md:text-6xl">
             {site.tagline}
@@ -38,7 +33,7 @@ export default function HomePage() {
               href={`mailto:${site.email}`}
               className="border border-white px-6 py-3 font-medium hover:bg-white/10"
             >
-              Email us
+              Email
             </a>
           </div>
         </div>

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import ServicePage from "@/components/ServicePage";
 import photos from "@/data/photos.json";
 
-export const metadata: Metadata = { title: "Fences" };
+export const metadata: Metadata = { title: "Outdoors" };
 
-export default function FencesPage() {
+export default function OutdoorsPage() {
   return (
     <ServicePage
-      title="Fences"
-      intro="Recent fence and outdoor wood projects in San Diego, CA."
+      title="Outdoors"
+      intro="Recent fence and outdoor wood projects."
       photos={photos.fences}
     />
   );

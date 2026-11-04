@@ -8,7 +8,7 @@ export default function OutdoorsPage() {
   return (
     <ServicePage
       title="Outdoors"
-      intro="Recent fence and outdoor wood projects."
+      intro="Recent outdoor wood finish projects."
       photos={photos.fences}
     />
   );

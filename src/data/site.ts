@@ -1,7 +1,7 @@
 export const site = {
   name: "Salazar's Pro Finishes",
   owner: "Jorge Arturo Salazar Aguilar",
-  tagline: "Kitchen, fence, and furniture finishes in San Diego, CA",
+  tagline: "Kitchen, outdoor, and furniture finishes in San Diego, CA",
   phone: "(619) 627-7272",
   phoneHref: "tel:+16196277272",
   email: "procoatfinishings@gmail.com",

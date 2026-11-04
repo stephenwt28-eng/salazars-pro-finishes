@@ -8,7 +8,7 @@ export default function FurniturePage() {
   return (
     <ServicePage
       title="Furniture"
-      intro="Recent furniture finish projects in San Diego, CA."
+      intro="Recent furniture finish projects"
       photos={photos.furniture}
     />
   );

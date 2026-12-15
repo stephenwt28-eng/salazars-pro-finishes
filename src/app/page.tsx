@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import photos from "@/data/photos.json";
+import { reviews } from "@/data/reviews";
 import { site } from "@/data/site";
 
 const services = [
@@ -63,6 +64,34 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {reviews.length > 0 && (
+        <section className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="font-display text-3xl md:text-4xl">What customers say</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {reviews.map((r, i) => {
+              const paragraphs = r.quote.split("\n\n");
+              return (
+                <figure key={i} className="bg-mist p-6">
+                  <blockquote className="space-y-4 font-display text-xl text-navy">
+                    {paragraphs.map((p, pi) => (
+                      <p key={pi}>
+                        {pi === 0 && "“"}
+                        {p}
+                        {pi === paragraphs.length - 1 && "”"}
+                      </p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-4 text-steel">
+                    {r.author}
+                    {r.project ? ` — ${r.project}` : ""}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="bg-mist">
         <div className="mx-auto max-w-6xl px-6 py-16">

@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Salazar's Pro Finishes
 
-## Getting Started
+Marketing site for Salazar's Pro Finishes, a kitchen/outdoor/furniture finishing business run by Jorge Arturo Salazar in San Diego, CA.
 
-First, run the development server:
+Live: [salazars-pro-finishes.vercel.app](https://salazars-pro-finishes.vercel.app)
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- Deployed on Vercel, auto-deploys on push to `main`
+
+## Getting started
+
+Requires Node 20.9+.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | What it does                          |
+| ---------------- | -------------------------------------- |
+| `npm run dev`    | Dev server with hot reload             |
+| `npm run build`  | Production build                       |
+| `npm run start`  | Serve the production build locally     |
+| `npm run lint`   | ESLint                                 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/app/            Pages (App Router) — home, kitchens, outdoors, furniture, about
+src/components/      Header, Footer, Gallery (lightbox), HeroSlider, PageHero, ServicePage
+src/data/
+  site.ts            Business info: name, owner, tagline, phone, email, hours
+  photos.json         Generated photo manifest — don't hand-edit, see below
+  reviews.ts          Customer reviews shown on the home page
+scripts/             One-off image-processing scripts (see below)
+originals/           Raw client photos — gitignored, local only
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Editing site content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Business info** (phone, email, hours, tagline): [`src/data/site.ts`](src/data/site.ts)
+- **Reviews**: add entries to the `reviews` array in [`src/data/reviews.ts`](src/data/reviews.ts). The "What customers say" section on the home page only renders when the array is non-empty.
+- **Photos**: don't edit `src/data/photos.json` by hand — it's generated. See below.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Image pipeline
 
-## Deploy on Vercel
+Raw client photos live in `originals/` (gitignored — ask for the folder if you don't have it). To add or change which photos appear on the site:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Drop the new `.jpeg` into `originals/`.
+2. Add its filename (no extension) to the relevant group in [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs).
+3. Run:
+   ```bash
+   node scripts/optimize-images.mjs
+   ```
+   This resizes/compresses each photo to WebP into `public/images/<group>/`, and regenerates `src/data/photos.json`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Optional: hand-write alt text per photo in `scripts/alt-text.json` (keyed by original filename) before running the script.
+
+Other one-off scripts:
+
+- `scripts/make-logo.mjs` — converts the client's paper logo scan into transparent navy/white PNGs
+- `scripts/make-icon.mjs` — generates the browser-tab icon from the white logo
+
+## Deployment
+
+Connected to Vercel (`stephen-tobin-s-projects/salazars-pro-finishes`). Every push to `main` on GitHub triggers a production deploy automatically — no manual `vercel` command needed in the normal flow.

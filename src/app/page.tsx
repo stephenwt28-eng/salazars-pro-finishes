@@ -31,6 +31,14 @@ export default function HomePage() {
               Call {site.phone}
             </a>
             <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-white px-6 py-3 font-medium hover:bg-white/10"
+            >
+              WhatsApp
+            </a>
+            <a
               href={`mailto:${site.email}`}
               className="border border-white px-6 py-3 font-medium hover:bg-white/10"
             >
@@ -68,11 +76,18 @@ export default function HomePage() {
       {reviews.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="font-display text-3xl md:text-4xl">What customers say</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div
+            className={`mt-8 grid gap-6 ${
+              reviews.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1"
+            }`}
+          >
             {reviews.map((r, i) => {
               const paragraphs = r.quote.split("\n\n");
               return (
-                <figure key={i} className="bg-mist p-6">
+                <figure
+                  key={i}
+                  className={`bg-mist p-6 ${reviews.length === 1 ? "md:max-w-2xl" : ""}`}
+                >
                   <blockquote className="space-y-4 font-display text-xl text-navy">
                     {paragraphs.map((p, pi) => (
                       <p key={pi}>
@@ -97,7 +112,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="font-display text-3xl md:text-4xl">Meet the owner</h2>
           <p className="mt-4 max-w-2xl text-lg">
-            {site.owner} is the owner of {site.name}.
+            {site.owner} brings 20 years of finishing experience to every
+            kitchen, deck, and piece of furniture that comes through the shop
+            &mdash; every project carries his name, so it carries his
+            standards too.
           </p>
           <Link
             href="/about"

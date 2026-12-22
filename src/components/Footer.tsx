@@ -18,6 +18,16 @@ export default function Footer() {
               {site.email}
             </a>
           </p>
+          <p className="mt-1">
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              WhatsApp
+            </a>
+          </p>
         </div>
         <div>
           <h2 className="font-display text-2xl">Availability</h2>

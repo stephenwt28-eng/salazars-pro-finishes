@@ -66,6 +66,7 @@ Other one-off scripts:
 
 - `scripts/make-logo.mjs` — converts the client's paper logo scan into transparent navy/white PNGs
 - `scripts/make-icon.mjs` — generates the browser-tab icon from the white logo
+- `scripts/make-og-image.mjs` — generates `public/og-image.jpg`, the preview image shown when the site link is shared (iMessage, social, Slack). Re-run after changing the hero photo or branding.
 
 ## Deployment
 

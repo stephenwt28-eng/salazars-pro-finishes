@@ -4,6 +4,7 @@ export const site = {
   tagline: "Kitchen, outdoor, and furniture finishes in San Diego, CA",
   phone: "(619) 627-7272",
   phoneHref: "tel:+16196277272",
+  whatsappHref: "https://wa.me/16196277272",
   email: "procoatfinishings@gmail.com",
   area: "San Diego, CA",
   availability: {

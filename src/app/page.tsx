@@ -109,20 +109,32 @@ export default function HomePage() {
       )}
 
       <section className="bg-mist">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="font-display text-3xl md:text-4xl">Meet the owner</h2>
-          <p className="mt-4 max-w-2xl text-lg">
-            {site.owner} brings 20 years of finishing experience to every
-            kitchen, deck, and piece of furniture that comes through the shop
-            &mdash; every project carries his name, so it carries his
-            standards too.
-          </p>
-          <Link
-            href="/about"
-            className="mt-6 inline-block bg-navy px-6 py-3 text-white hover:bg-navy-deep"
-          >
-            About us
-          </Link>
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
+          <div>
+            <h2 className="font-display text-3xl md:text-4xl">Meet the owner</h2>
+            <p className="mt-4 max-w-2xl text-lg">
+              {site.owner} brings 20 years of finishing experience to every
+              kitchen, deck, and piece of furniture that comes through the
+              shop &mdash; every project carries his name, so it carries his
+              standards too.
+            </p>
+            <Link
+              href="/about"
+              className="mt-6 inline-block bg-navy px-6 py-3 text-white hover:bg-navy-deep"
+            >
+              About Me
+            </Link>
+          </div>
+          <div className="mx-auto w-full max-w-sm overflow-hidden md:ml-auto md:mr-0">
+            <Image
+              src="/images/other/salazar-at-work.jpeg"
+              alt={`${site.owner} at work`}
+              width={1200}
+              height={1600}
+              sizes="(min-width: 768px) 33vw, 80vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </section>
     </>

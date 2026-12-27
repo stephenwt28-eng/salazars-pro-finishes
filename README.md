@@ -1,6 +1,6 @@
 # Salazar's Pro Finishes
 
-Marketing site for Salazar's Pro Finishes, a kitchen/outdoor/furniture finishing business run by Jorge Arturo Salazar in San Diego, CA.
+Marketing site for Salazar's Pro Finishes — a kitchen, outdoor, and furniture refinishing business in San Diego, CA. Built with Next.js, React, and Tailwind CSS.
 
 Live: [salazars-pro-finishes.vercel.app](https://salazars-pro-finishes.vercel.app)
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Photo = {
   src: string;
@@ -12,7 +12,14 @@ export type Photo = {
 
 export default function Gallery({ photos }: { photos: Photo[] }) {
   const [active, setActive] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
+  const open = (i: number, trigger: HTMLElement) => {
+    triggerRef.current = trigger;
+    setActive(i);
+  };
   const close = useCallback(() => setActive(null), []);
   const next = useCallback(
     () => setActive((i) => (i === null ? i : (i + 1) % photos.length)),
@@ -23,12 +30,35 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
     [photos.length]
   );
 
+  // Move focus into the dialog on open, and back to the thumbnail that
+  // opened it on close, so keyboard users never lose their place.
+  useEffect(() => {
+    if (active !== null) {
+      closeButtonRef.current?.focus();
+    } else {
+      triggerRef.current?.focus();
+    }
+  }, [active]);
+
   useEffect(() => {
     if (active === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
+      if (e.key === "Tab") {
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>("button");
+        if (!focusable || focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -41,7 +71,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
           <button
             key={photo.src}
             type="button"
-            onClick={() => setActive(i)}
+            onClick={(e) => open(i, e.currentTarget)}
             className="mb-4 block w-full overflow-hidden"
             aria-label={`Enlarge photo: ${photo.alt}`}
           >
@@ -59,6 +89,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
 
       {active !== null && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
@@ -74,6 +105,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
             onClick={(e) => e.stopPropagation()}
           />
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={close}
             aria-label="Close"

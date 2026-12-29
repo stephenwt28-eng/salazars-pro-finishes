@@ -4,9 +4,7 @@ import "@fontsource-variable/playfair-display";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { site } from "@/data/site";
-
-const siteUrl = "https://salazars-pro-finishes.vercel.app";
+import { site, siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

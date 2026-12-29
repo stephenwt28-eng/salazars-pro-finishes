@@ -1,3 +1,5 @@
+export const siteUrl = "https://salazars-pro-finishes.vercel.app";
+
 export const site = {
   name: "Salazar's Pro Finishes",
   owner: "Jorge Arturo Salazar Aguilar",

@@ -1,3 +1,4 @@
+import CopyrightYear from "@/components/CopyrightYear";
 import { site } from "@/data/site";
 
 export default function Footer() {
@@ -42,7 +43,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-6 text-center text-sm text-steel">
-        &copy; {new Date().getFullYear()} {site.name}
+        &copy; <CopyrightYear /> {site.name}
       </div>
     </footer>
   );
